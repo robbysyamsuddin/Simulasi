@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Ujian Informatika Kelas XII - MA Darut Tauhid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Custom scrollbar untuk navigasi soal */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:hover {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-amber-400 text-emerald-950 font-extrabold rounded-xl flex items-center justify-center shadow-inner text-lg">
+                    MA
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight">ASAS GANJIL • INFORMATIKA FASE F (KELAS XII)</h1>
+                    <p class="text-xs text-emerald-200 hidden sm:block">Kurikulum Merdeka • Madrasah Aliyah Darut Tauhid Tanjungsari</p>
+                </div>
+            </div>
+            
+            <!-- Timer & Info di Header saat ujian berlangsung -->
+            <div id="header-timer-box" class="hidden items-center space-x-3 bg-emerald-900/80 px-3.5 py-1.5 rounded-xl border border-emerald-700">
+                <svg class="w-5 h-5 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span id="timer-display" class="font-mono font-bold text-base sm:text-lg text-amber-300">60:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 1. HALAMAN AWAL / IDENTITAS PESERTA -->
+        <section id="welcome-screen" class="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-emerald-700 to-teal-700 p-6 sm:p-8 text-white">
+                <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wider uppercase mb-3">
+                    Asesmen Sumatif Akhir Semester (ASAS) Ganjil • Kurikulum Merdeka
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Simulasi Ujian Informatika Kelas XII</h2>
+                <p class="text-emerald-100 text-sm sm:text-base">
+                    Cakupan Elemen Fase F (Semester Ganjil): Berpikir Komputasional, Integrasi Aplikasi Perkantoran Lanjut (Word, Excel, PowerPoint), Pemrograman Web (HTML, CSS & JS), serta Dampak Sosial Informatika & AI.
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Info Ringkas Ujian -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
+                    <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-200/80">
+                        <p class="text-xs text-slate-500 font-medium">Jumlah Soal</p>
+                        <p class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">50 Butir</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-200/80">
+                        <p class="text-xs text-slate-500 font-medium">Alokasi Waktu</p>
+                        <p class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">60 Menit</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-200/80">
+                        <p class="text-xs text-slate-500 font-medium">Bentuk Soal</p>
+                        <p class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">Pilihan Ganda</p>
+                    </div>
+                </div>
+
+                <!-- Form Identitas -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Santri / Siswa <span class="text-rose-500">*</span></label>
+                        <input type="text" id="student-name" placeholder="Masukkan nama lengkap Anda..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm sm:text-base">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Rombongan Belajar / Peminatan Fase F</label>
+                        <select id="student-class" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm sm:text-base bg-white">
+                            <option value="XII-A (Sains & Teknologi)">Kelas XII-A (Peminatan Sains & Teknologi)</option>
+                            <option value="XII-B (Sosial & Humaniora)">Kelas XII-B (Peminatan Sosial & Humaniora)</option>
+                            <option value="XII-C (Keagamaan / IIK)">Kelas XII-C (Peminatan Keagamaan)</option>
+                        </select>
+                    </div>
+                    <p id="form-error" class="text-sm text-rose-600 font-medium hidden">Mohon isi nama lengkap Anda terlebih dahulu sebelum memulai ujian.</p>
+                </div>
+
+                <!-- Petunjuk Singkat -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-900 space-y-1.5">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-amber-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        Petunjuk Pengerjaan:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 text-amber-800 ml-1">
+                        <li>Pilih salah satu jawaban yang paling tepat (A, B, C, D, atau E).</li>
+                        <li>Anda dapat berpindah nomor soal secara bebas melalui panel navigasi.</li>
+                        <li>Gunakan tombol <strong>Ragu-ragu</strong> jika ingin menandai soal untuk ditinjau ulang.</li>
+                        <li>Setelah selesai, skor akhir beserta kunci jawaban dan pembahasan lengkap akan ditampilkan.</li>
+                    </ul>
+                </div>
+
+                <button onclick="startExam()" class="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-base">
+                    <span>Mulai Mengerjakan Ujian</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN PENGERJAAN UJIAN -->
+        <section id="exam-screen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Kolom Kiri: Area Soal (8 kolom di layar besar) -->
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                <!-- Top Bar Soal -->
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-800 font-bold rounded-lg text-sm">
+                            Soal No. <span id="current-q-num">1</span> / 50
+                        </span>
+                        <span id="question-category" class="px-2.5 py-1 bg-slate-200/70 text-slate-600 font-medium rounded-lg text-xs">
+                            Microsoft Word
+                        </span>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium">
+                        Peserta: <span id="display-student-name" class="font-bold text-slate-700"></span>
+                    </div>
+                </div>
+
+                <!-- Konten Pertanyaan & Pilihan -->
+                <div class="p-5 sm:p-8 flex-grow">
+                    <div id="question-text" class="text-base sm:text-lg font-medium text-slate-800 leading-relaxed mb-6">
+                        <!-- Teks soal dimuat di sini -->
+                    </div>
+
+                    <!-- Kode / Tabel Tambahan jika ada -->
+                    <div id="question-extra" class="hidden mb-6"></div>
+
+                    <!-- Daftar Opsi Jawaban -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Opsi A-E dimuat di sini -->
+                    </div>
+                </div>
+
+                <!-- Footer Navigasi Soal -->
+                <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button id="btn-flag" onclick="toggleFlag()" class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+                        <span id="flag-text">Ragu-ragu</span>
+                    </button>
+
+                    <button id="btn-next" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-1.5 transition">
+                        <span>Selanjutnya</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Navigasi Nomor Soal (4 kolom di layar besar) -->
+            <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-20">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">Navigasi Nomor Soal</h3>
+                    <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                        Terjawab: <span id="answered-count">0</span>/50
+                    </span>
+                </div>
+
+                <!-- Grid Nomor 1 - 50 -->
+                <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 mb-5 max-h-72 overflow-y-auto pr-1">
+                    <!-- Tombol nomor di-render via JS -->
+                </div>
+
+                <!-- Legenda Warna -->
+                <div class="border-t border-slate-100 pt-3 mb-5 space-y-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+                        <span>Sudah dijawab</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
+                        <span>Ragu-ragu</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                        <span>Belum dijawab</span>
+                    </div>
+                </div>
+
+                <button onclick="openSubmitModal()" class="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-sm transition text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Selesai & Kumpulkan Ujian</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. HALAMAN HASIL, SKOR & PREVIEW PEMBAHASAN -->
+        <section id="result-screen" class="hidden space-y-8">
+            
+            <!-- Kartu Ringkasan Skor -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-800 to-teal-700 p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left space-y-1.5">
+                        <span class="px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider">Hasil Simulasi Ujian</span>
+                        <h2 id="res-student-name" class="text-2xl sm:text-3xl font-extrabold">Nama Siswa</h2>
+                        <p id="res-student-class" class="text-emerald-100 text-sm">Kelas XII • Waktu Pengerjaan: 12 Menit</p>
+                        <div class="pt-2">
+                            <span id="res-predicate" class="inline-block px-3.5 py-1 rounded-lg font-bold text-sm bg-amber-400 text-emerald-950">
+                                Predikat: Sangat Baik (Kompeten)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Lingkaran Skor Akhir -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-center min-w-[170px]">
+                        <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Skor Akhir</p>
+                        <p id="res-score" class="text-5xl font-black text-amber-300 my-1">100</p>
+                        <p class="text-xs text-emerald-100">Skala Nilai 0 - 100</p>
+                    </div>
+                </div>
+
+                <!-- Statistik Benar / Salah / Kosong -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-slate-50">
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-slate-500 font-medium">Total Soal</p>
+                        <p class="text-xl font-bold text-slate-800 mt-0.5">50</p>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-emerald-600 font-semibold">Jawaban Benar</p>
+                        <p id="res-correct" class="text-xl font-bold text-emerald-700 mt-0.5">0</p>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-rose-600 font-semibold">Jawaban Salah</p>
+                        <p id="res-wrong" class="text-xl font-bold text-rose-700 mt-0.5">0</p>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-slate-500 font-semibold">Tidak Dijawab</p>
+                        <p id="res-unanswered" class="text-xl font-bold text-slate-600 mt-0.5">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Preview Jawaban & Pembahasan -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800">Preview Jawaban & Pembahasan Lengkap</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Evaluasi hasil pekerjaan Anda dengan memeriksa kunci jawaban dan penjelasan setiap soal.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition">Semua (50)</button>
+                        <button onclick="filterReview('correct')" id="filter-correct" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Benar</button>
+                        <button onclick="filterReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Salah / Kosong</button>
+                    </div>
+                </div>
+
+                <!-- Daftar Pembahasan 50 Soal -->
+                <div id="review-container" class="space-y-6">
+                    <!-- Item pembahasan di-render via JS -->
+                </div>
+
+                <!-- Tombol Ulangi Ujian -->
+                <div class="mt-8 pt-6 border-t border-slate-200 flex justify-center">
+                    <button onclick="resetExam()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition flex items-center gap-2 text-sm sm:text-base">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        <span>Ulangi Simulasi Ujian</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
+        <p>&copy; 2026 Asesmen Sumatif Akhir Semester (ASAS) Ganjil • Kurikulum Merdeka Fase F • MA Darut Tauhid Tanjungsari.</p>
+    </footer>
+
+    <!-- Custom Modal Konfirmasi Kumpulkan Ujian (Pengganti confirm()) -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-center text-slate-800 mb-2">Konfirmasi Selesai Ujian</h3>
+            <p id="modal-summary-text" class="text-sm text-slate-600 text-center mb-6">
+                Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil skor Anda?
+            </p>
+            <div class="flex gap-3">
+                <button onclick="closeSubmitModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                    Kembali Cek Soal
+                </button>
+                <button onclick="finishExam()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal Waktu Habis (Pengganti alert()) -->
+    <div id="timeout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">Waktu Ujian Telah Habis!</h3>
+            <p class="text-sm text-slate-600 mb-6">
+                Alokasi waktu 60 menit telah berakhir. Jawaban Anda otomatis disimpan dan diproses untuk penilaian.
+            </p>
+            <button onclick="closeTimeoutModalAndShowResult()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+                Lihat Skor & Pembahasan
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Bank Soal 50 Butir Pilihan Ganda - ASAS Ganjil Informatika Kelas XII (Fase F) Kurikulum Merdeka
+        const questions = [
+            // --- ELEMEN 1: BERPIKIR KOMPUTASIONAL (BK) - Soal 1 s.d. 10 ---
+            {
+                id: 1,
+                category: "Berpikir Komputasional",
+                question: "Dalam pendekatan Berpikir Komputasional (Computational Thinking) pada Kurikulum Merdeka, proses memecah masalah pengembangan sistem informasi madrasah yang kompleks menjadi bagian-bagian sub-sistem kecil seperti modul pendaftaran, modul penilaian, dan modul absensi disebut...",
+                options: [
+                    "Abstraksi (Abstraction)",
+                    "Dekomposisi (Decomposition)",
+                    "Pengenalan Pola (Pattern Recognition)",
+                    "Algoritma (Algorithm Design)",
+                    "Debugging (Pelacakan Kesalahan)"
+                ],
+                answer: 1,
+                explanation: "Dekomposisi (Decomposition) adalah teknik memecah masalah besar dan kompleks menjadi sub-masalah yang lebih kecil, terstruktur, dan mudah dikelola."
+            },
+            {
+                id: 2,
+                category: "Berpikir Komputasional",
+                question: "Ketika merancang aplikasi peta digital transportasi antarkota, pengembang hanya menampilkan jalur jalan raya, persimpangan, dan nama kota tanpa menampilkan warna atap rumah atau jenis pepohonan di pinggir jalan. Penerapan pilar berpikir komputasional pada kasus tersebut adalah...",
+                options: [
+                    "Dekomposisi",
+                    "Pengenalan Pola",
+                    "Abstraksi",
+                    "Iterasi",
+                    "Rekursi"
+                ],
+                answer: 2,
+                explanation: "Abstraksi adalah proses menyaring dan mengabaikan detail yang tidak relevan agar fokus hanya pada informasi inti yang dibutuhkan untuk menyelesaikan masalah."
+            },
+            {
+                id: 3,
+                category: "Berpikir Komputasional",
+                question: "Seorang siswa mengamati bahwa setiap kali terjadi lonjakan pengunjung di kantin madrasah pada pukul 10.00 dan 12.30, antrean kasir selalu menumpuk pada pembayaran tunai. Kemampuan mengidentifikasi kesamaan kejadian berulang ini termasuk dalam pilar...",
+                options: [
+                    "Pengenalan Pola (Pattern Recognition)",
+                    "Abstraksi (Abstraction)",
+                    "Enkapsulasi (Encapsulation)",
+                    "Kompilasi (Compilation)",
+                    "Enkripsi (Encryption)"
+                ],
+                answer: 0,
+                explanation: "Pengenalan Pola (Pattern Recognition) adalah kemampuan menemukan kesamaan, keteraturan, atau tren dari sekumpulan data/peristiwa untuk memprediksi atau merancang solusi efisien."
+            },
+            {
+                id: 4,
+                category: "Berpikir Komputasional",
+                question: "Dalam struktur data yang dipelajari pada fase lanjut (Fase F), konsep antrean pendaftaran ujian di mana peserta yang mendaftar lebih awal akan dilayani terlebih dahulu dikenal dengan prinsip FIFO (First In, First Out). Struktur data yang menerapkan prinsip tersebut adalah...",
+                options: [
+                    "Stack (Tumpukan)",
+                    "Queue (Antrean)",
+                    "Tree (Pohon)",
+                    "Graph (Graf)",
+                    "Array (Larik)"
+                ],
+                answer: 1,
+                explanation: "Queue (Antrean) menggunakan prinsip FIFO (First In, First Out), sedangkan Stack (Tumpukan) menggunakan prinsip LIFO (Last In, First Out)."
+            },
+            {
+                id: 5,
+                category: "Berpikir Komputasional",
+                question: "Fitur 'Undo' (Ctrl+Z) pada aplikasi pengolah kata maupun browser menyimpan riwayat aktivitas pengguna sehingga tindakan terakhir yang dilakukan adalah tindakan pertama yang dibatalkan. Struktur data yang paling tepat untuk mengimplementasikan fitur tersebut adalah...",
+                options: [
+                    "Queue",
+                    "Stack",
+                    "Graph",
+                    "Hash Table",
+                    "Linked List Sirkular"
+                ],
+                answer: 1,
+                explanation: "Stack menerapkan prinsip LIFO (Last In, First Out): elemen terakhir yang masuk ke tumpukan akan menjadi elemen pertama yang dikeluarkan saat fungsi Undo dijalankan."
+            },
+            {
+                id: 6,
+                category: "Berpikir Komputasional",
+                question: "Perhatikan potongan pseudocode logika penentuan predikat rapor Kurikulum Merdeka berikut:\nJIKA nilai >= 85 MAKA predikat = \"Sangat Baik\"\nSELAIN JIKA nilai >= 75 MAKA predikat = \"Baik\"\nSELAIN ITU predikat = \"Perlu Bimbingan\"\nJika nilai seorang siswa adalah 75, maka output predikat yang dihasilkan adalah...",
+                options: [
+                    "Sangat Baik",
+                    "Baik",
+                    "Perlu Bimbingan",
+                    "Error sintaks",
+                    "Kosong (Null)"
+                ],
+                answer: 1,
+                explanation: "Karena kondisi pertama (75 >= 85) bernilai salah, program mengecek kondisi kedua (75 >= 75) yang bernilai benar (TRUE), sehingga menghasilkan \"Baik\"."
+            },
+            {
+                id: 7,
+                category: "Berpikir Komputasional",
+                question: "Dalam algoritma pencarian data pada daftar nama siswa yang sudah terurut secara alfabetis (A-Z), metode pencarian yang membagi ruang pencarian menjadi dua bagian secara berulang pada titik tengahnya disebut...",
+                options: [
+                    "Linear Search (Sequential Search)",
+                    "Binary Search",
+                    "Bubble Sort",
+                    "Selection Sort",
+                    "Depth First Search"
+                ],
+                answer: 1,
+                explanation: "Binary Search bekerja pada data yang sudah terurut dengan membandingkan target terhadap elemen tengah dan memangkas separuh ruang pencarian di setiap langkah."
+            },
+            {
+                id: 8,
+                category: "Berpikir Komputasional",
+                question: "Perhatikan deret bilangan berikut yang dihasilkan oleh sebuah algoritma pola: 2, 6, 12, 20, 30, ... Bilangan ke-6 yang tepat untuk melanjutkan pola algoritma tersebut adalah...",
+                options: [
+                    "38",
+                    "40",
+                    "42",
+                    "44",
+                    "48"
+                ],
+                answer: 2,
+                explanation: "Pola selisih antar suku bertambah 2 secara berurutan (+4, +6, +8, +10, maka berikutnya +12). Jadi 30 + 12 = 42 (atau rumus suku ke-n: n × (n + 1) → 6 × 7 = 42)."
+            },
+            {
+                id: 9,
+                category: "Berpikir Komputasional",
+                question: "Struktur data non-linear yang digunakan untuk memodelkan jaringan rute perjalanan antar-kota atau hubungan pertemanan di media sosial yang terdiri dari simpul (vertex/node) dan sisi penghubung (edge) disebut...",
+                options: [
+                    "Array 1 Dimensi",
+                    "Stack",
+                    "Queue",
+                    "Graph (Graf)",
+                    "Record"
+                ],
+                answer: 3,
+                explanation: "Graph terdiri dari himpunan simpul (vertices/nodes) dan sisi (edges) yang menghubungkan pasangan simpul untuk merepresentasikan jaringan."
+            },
+            {
+                id: 10,
+                category: "Berpikir Komputasional",
+                question: "Sebuah algoritma pengurutan (sorting) bekerja dengan membandingkan dua elemen yang bersebelahan dan menukarnya jika urutannya salah secara berulang hingga seluruh elemen terurut. Algoritma ini dikenal sebagai...",
+                options: [
+                    "Binary Search",
+                    "Bubble Sort",
+                    "Hashing",
+                    "Greedy Algorithm",
+                    "Backtracking"
+                ],
+                answer: 1,
+                explanation: "Bubble Sort mengurutkan data dengan membandingkan dan menukar pasangan elemen bersebelahan secara berulang seperti gelembung yang naik ke permukaan."
+            },
+
+            // --- ELEMEN 2: TEKNOLOGI INFORMASI & KOMUNIKASI (INTEGRASI APLIKASI PERKANTORAN) - Soal 11 s.d. 26 ---
+            {
+                id: 11,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Dalam pembelajaran TIK Kurikulum Merdeka, integrasi antaraplikasi perkantoran sangat ditekankan. Untuk menghasilkan 150 surat panggilan orang tua di Microsoft Word yang datanya bersumber dari tabel Microsoft Excel secara otomatis, fitur yang digunakan adalah...",
+                options: [
+                    "Track Changes",
+                    "Mail Merge (Mailings)",
+                    "Table of Authorities",
+                    "SmartArt Hierarchy",
+                    "Macro Recorder"
+                ],
+                answer: 1,
+                explanation: "Mail Merge mengintegrasikan dokumen template di Microsoft Word dengan sumber database tabel di Microsoft Excel untuk pencetakan massal."
+            },
+            {
+                id: 12,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Untuk menyusun karya tulis ilmiah (KTI) pada proyek akhir kelas XII agar Daftar Isi (Table of Contents) dapat dibuat dan diperbarui secara otomatis, pengaturan wajib yang harus diberikan pada judul bab dan subbab adalah...",
+                options: [
+                    "Memberikan efek Drop Cap pada huruf pertama",
+                    "Menerapkan Styles Heading 1, Heading 2, dan Heading 3",
+                    "Mengubah spasi paragraf menjadi Double",
+                    "Menyisipkan Page Number di bagian Header",
+                    "Menggunakan fitur Find and Replace"
+                ],
+                answer: 1,
+                explanation: "Table of Contents otomatis membaca struktur hirarki teks yang telah diberi gaya (Styles) Heading 1, Heading 2, dst."
+            },
+            {
+                id: 13,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Pada karya tulis ilmiah, halaman kata pengantar dan daftar isi menggunakan penomoran romawi kecil (i, ii, iii), sedangkan halaman Bab I menggunakan angka arab (1, 2, 3) dalam satu file Word. Fitur pemisah halaman yang digunakan adalah...",
+                options: [
+                    "Insert > Blank Page",
+                    "Layout > Breaks > Next Page (Section Breaks)",
+                    "Insert > Text Box",
+                    "Design > Page Borders",
+                    "View > Split"
+                ],
+                answer: 1,
+                explanation: "Section Breaks (Next Page) membagi dokumen menjadi beberapa bagian independen sehingga format penomoran halaman dan orientasi kertas dapat dibedakan."
+            },
+            {
+                id: 14,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Pada mistar (Ruler) Microsoft Word, bagian penanda indentasi yang digeser ke kanan agar baris pertama paragraf menjorok ke dalam sedangkan baris berikutnya tetap rata kiri adalah...",
+                options: [
+                    "Hanging Indent",
+                    "Left Indent",
+                    "First Line Indent",
+                    "Right Indent",
+                    "Bar Tab"
+                ],
+                answer: 2,
+                explanation: "First Line Indent mengatur posisi menjorok khusus untuk baris pertama di setiap awal paragraf."
+            },
+            {
+                id: 15,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Jika pada sel A1 Microsoft Excel berisi nilai 5 dan sel B1 berisi nilai 3, maka hasil perhitungan dari rumus =A1^B1+10 adalah...",
+                options: [
+                    "25",
+                    "35",
+                    "135",
+                    "253",
+                    "18"
+                ],
+                answer: 2,
+                explanation: "Operator ^ memiliki prioritas lebih tinggi daripada +. Maka 5^3 = 125, kemudian 125 + 10 = 135."
+            },
+            {
+                id: 16,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Pada lembar kerja Excel, rentang sel D2:D10 berisi data jumlah kehadiran siswa: 20, 18, 20, 19, 20, 17, 20, 18, 20. Rumus yang tepat untuk menghitung berapa banyak siswa yang hadir penuh sebanyak 20 hari adalah...",
+                options: [
+                    "=SUMIF(D2:D10; \"20\")",
+                    "=COUNTIF(D2:D10; \"20\")",
+                    "=COUNTBLANK(D2:D10)",
+                    "=COUNTA(D2:D10; 20)",
+                    "=AVERAGEIF(D2:D10; 20)"
+                ],
+                answer: 1,
+                explanation: "COUNTIF(range; criteria) menghitung banyaknya sel dalam rentang yang memenuhi kriteria tertentu (angka 20 muncul 5 kali)."
+            },
+            {
+                id: 17,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Pada sel A2 terdapat kode pendaftaran '2026MA12IPA045'. Untuk mengambil kode jurusan 'IPA' (3 karakter yang dimulai dari karakter ke-9), penulisan fungsi teks Excel yang tepat adalah...",
+                options: [
+                    "=LEFT(A2; 3)",
+                    "=RIGHT(A2; 3)",
+                    "=MID(A2; 9; 3)",
+                    "=MID(A2; 3; 9)",
+                    "=FIND(\"IPA\"; A2)"
+                ],
+                answer: 2,
+                explanation: "Sintaks =MID(text; start_num; num_chars). Karakter 'I' berada di urutan ke-9 dari kiri, dan diambil sebanyak 3 karakter ('IPA')."
+            },
+            {
+                id: 18,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Dalam penentuan kelulusan proyek P5 (Projek Penguatan Profil Pelajar Pancasila), peserta dinyatakan 'Tuntas' jika nilai Kolaborasi (C2) >= 75 DAN nilai Kreativitas (D2) >= 75. Formula Excel yang benar adalah...",
+                options: [
+                    "=IF(OR(C2>=75; D2>=75); \"Tuntas\"; \"Belum Tuntas\")",
+                    "=IF(AND(C2>=75; D2>=75); \"Tuntas\"; \"Belum Tuntas\")",
+                    "=AND(IF(C2>=75; D2>=75); \"Tuntas\"; \"Belum Tuntas\")",
+                    "=IF(C2>=75; D2>=75; \"Tuntas\"; \"Belum Tuntas\")",
+                    "=COUNTIFS(C2:D2; \">=75\")"
+                ],
+                answer: 1,
+                explanation: "Fungsi logika AND memastikan kedua syarat (C2>=75 dan D2>=75) terpenuhi secara bersamaan sebelum menghasilkan output \"Tuntas\"."
+            },
+            {
+                id: 19,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Dalam rumus =VLOOKUP(B2; $F$2:$H$10; 3; FALSE), maksud dari angka 3 pada argumen ketiga dan penggunaan tanda $ pada $F$2:$H$10 adalah...",
+                options: [
+                    "Mengambil data dari baris ke-3 dan mengurutkan tabel",
+                    "Mengambil nilai hasil dari kolom ke-3 tabel referensi, serta mengunci alamat tabel agar tidak bergeser saat disalin",
+                    "Mencari 3 data terdekat dan mengubah format menjadi mata uang",
+                    "Mengabaikan 3 kolom pertama dan menghapus duplikat",
+                    "Membulatkan hasil hingga 3 angka di belakang koma"
+                ],
+                answer: 1,
+                explanation: "col_index_num = 3 memerintahkan VLOOKUP mengambil nilai dari kolom ke-3 pada tabel referensi, sedangkan tanda $ mengunci referensi absolut."
+            },
+            {
+                id: 20,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Fitur analisis data di Microsoft Excel yang digunakan untuk merangkum, mengelompokkan, dan menyajikan laporan perbandingan dari ribuan baris transaksi secara dinamis dan interaktif disebut...",
+                options: [
+                    "Freeze Panes",
+                    "Pivot Table",
+                    "Wrap Text",
+                    "Data Validation",
+                    "Goal Seek"
+                ],
+                answer: 1,
+                explanation: "Pivot Table memungkinkan pengguna meringkas dan menganalisis dataset berukuran besar ke dalam tabel silang yang dinamis tanpa menulis rumus manual."
+            },
+            {
+                id: 21,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Ketika melakukan pembagian data di Excel muncul pesan error #DIV/0! pada sel hasil. Hal tersebut disebabkan oleh...",
+                options: [
+                    "Kolom kurang lebar untuk menampilkan angka hasil",
+                    "Nama fungsi rumus salah eja",
+                    "Rumus membagi suatu bilangan dengan angka 0 atau sel yang kosong",
+                    "Tipe data teks dijumlahkan dengan angka",
+                    "Sel referensi telah dihapus dari lembar kerja"
+                ],
+                answer: 2,
+                explanation: "Error #DIV/0! terjadi ketika operasi pembagian memiliki penyebut bernilai nol (0) atau sel kosong."
+            },
+            {
+                id: 22,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Untuk memastikan grafik (chart) yang disisipkan dari Microsoft Excel ke dalam slide Microsoft PowerPoint ikut berubah secara otomatis apabila data angka di file Excel diperbarui, metode tempel (Paste) yang harus dipilih di PowerPoint adalah...",
+                options: [
+                    "Paste as Picture",
+                    "Keep Text Only",
+                    "Use Destination Theme & Link Data",
+                    "Paste Special > Unformatted Text",
+                    "Screenshot Screen Clipping"
+                ],
+                answer: 2,
+                explanation: "Opsi Link Data menjaga tautan dinamis antara sumber data di Excel dengan grafik di PowerPoint sehingga setiap perubahan di Excel otomatis tersinkronisasi."
+            },
+            {
+                id: 23,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Pada Microsoft PowerPoint, pengaturan efek animasi yang mengatur transisi perpindahan dari satu halaman slide ke halaman slide berikutnya berada pada tab...",
+                options: [
+                    "Animations",
+                    "Transitions",
+                    "Slide Show",
+                    "Design",
+                    "View"
+                ],
+                answer: 1,
+                explanation: "Tab Transitions mengatur efek visual perpindahan antar-slide, sedangkan tab Animations mengatur efek gerak objek di dalam slide."
+            },
+            {
+                id: 24,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Agar identitas logo madrasah dan desain footer seragam tampil otomatis di seluruh slide presentasi tanpa perlu menyalinnya satu per satu, fitur yang digunakan adalah...",
+                options: [
+                    "View > Slide Master",
+                    "View > Slide Sorter",
+                    "Insert > Photo Album",
+                    "Slide Show > Custom Slide Show",
+                    "Review > Translate"
+                ],
+                answer: 0,
+                explanation: "Slide Master mengendalikan tata letak, tema, dan elemen grafis induk yang diterapkan ke seluruh slide dalam satu presentasi."
+            },
+            {
+                id: 25,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Dalam kategori efek pada tab Animations di PowerPoint, jenis efek yang digunakan untuk memberikan penekanan perhatian (seperti berputar, berdenyut, atau berubah warna) saat objek sudah berada di layar adalah...",
+                options: [
+                    "Entrance",
+                    "Emphasis",
+                    "Exit",
+                    "Motion Paths",
+                    "Advance Slide"
+                ],
+                answer: 1,
+                explanation: "Emphasis (ikon bintang kuning) memberikan efek penekanan pada objek yang sudah tampil di layar tanpa memasukkannya atau mengeluarkannya."
+            },
+            {
+                id: 26,
+                category: "TIK & Aplikasi Perkantoran",
+                question: "Tombol pintas pada keyboard untuk menjalankan presentasi PowerPoint dari slide yang sedang aktif (From Current Slide) adalah...",
+                options: [
+                    "F5",
+                    "Shift + F5",
+                    "Ctrl + F5",
+                    "Alt + F4",
+                    "F12"
+                ],
+                answer: 1,
+                explanation: "Shift + F5 memulai Slide Show dari slide yang sedang aktif, sedangkan F5 memulai dari slide pertama."
+            },
+
+            // --- ELEMEN 3: ALGORITMA & PEMROGRAMAN WEB (HTML, CSS, JAVASCRIPT) - Soal 27 s.d. 40 ---
+            {
+                id: 27,
+                category: "Algoritma & Pemrograman Web",
+                question: "Dalam arsitektur pengembangan aplikasi web sisi klien (front-end), pembagian tugas utama antara HTML, CSS, dan JavaScript yang tepat adalah...",
+                options: [
+                    "HTML mengatur logika interaksi, CSS menyusun struktur konten, JavaScript mengatur tata letak warna",
+                    "HTML menyusun kerangka dan struktur konten, CSS mengatur gaya visual dan tata letak, JavaScript mengatur logika dan interaktivitas",
+                    "HTML sebagai basis data, CSS sebagai server web, JavaScript sebagai sistem operasi",
+                    "HTML mengompilasi kode mesin, CSS mengamankan jaringan, JavaScript mencetak dokumen",
+                    "HTML membuat animasi 3D, CSS membuat tautan URL, JavaScript membuat paragraf"
+                ],
+                answer: 1,
+                explanation: "HTML membangun struktur halaman web, CSS mendesain tampilan visualnya, dan JavaScript menangani logika interaktif pada browser."
+            },
+            {
+                id: 28,
+                category: "Algoritma & Pemrograman Web",
+                question: "Pada struktur semantik HTML5, tag elemen yang digunakan khusus untuk membungkus daftar tautan menu navigasi utama situs web adalah...",
+                options: [
+                    "&lt;article&gt;",
+                    "&lt;nav&gt;",
+                    "&lt;aside&gt;",
+                    "&lt;footer&gt;",
+                    "&lt;section&gt;"
+                ],
+                answer: 1,
+                explanation: "Tag semantik <nav> digunakan untuk mengelompokkan blok tautan navigasi utama halaman web."
+            },
+            {
+                id: 29,
+                category: "Algoritma & Pemrograman Web",
+                question: "Metode penerapan CSS yang memisahkan kode desain ke dalam berkas berekstensi .css tersendiri dan dihubungkan menggunakan tag &lt;link&gt; di dalam bagian &lt;head&gt; HTML disebut...",
+                options: [
+                    "Inline CSS",
+                    "Internal CSS",
+                    "External CSS",
+                    "Embedded Script",
+                    "Dynamic Styling"
+                ],
+                answer: 2,
+                explanation: "External CSS menyimpan aturan gaya dalam file .css terpisah sehingga mudah dipelihara dan dapat digunakan ulang oleh banyak halaman HTML."
+            },
+            {
+                id: 30,
+                category: "Algoritma & Pemrograman Web",
+                question: "Perhatikan potongan kode HTML berikut:\n&lt;p style=\"color: green; font-weight: bold;\"&gt;Madrasah Hebat&lt;/p&gt;\nPenulisan aturan gaya pada tag paragraf di atas merupakan penerapan dari...",
+                options: [
+                    "External CSS",
+                    "Internal CSS",
+                    "Inline CSS",
+                    "ID Selector CSS",
+                    "Class Selector CSS"
+                ],
+                answer: 2,
+                explanation: "Inline CSS diterapkan langsung di dalam elemen HTML melalui atribut style=\"...\"."
+            },
+            {
+                id: 31,
+                category: "Algoritma & Pemrograman Web",
+                question: "Dalam aturan penulisan selektor CSS, simbol yang digunakan untuk menargetkan seluruh elemen HTML yang memiliki atribut class=\"kartu-profil\" adalah...",
+                options: [
+                    "#kartu-profil",
+                    ".kartu-profil",
+                    "*kartu-profil",
+                    "@kartu-profil",
+                    "$kartu-profil"
+                ],
+                answer: 1,
+                explanation: "Simbol titik (.) digunakan sebagai Class Selector di CSS (contoh: .kartu-profil), sedangkan pagar (#) untuk ID Selector."
+            },
+            {
+                id: 32,
+                category: "Algoritma & Pemrograman Web",
+                question: "Pada konsep CSS Box Model, properti yang berfungsi mengatur jarak ruang di bagian dalam kotak (antara konten teks/gambar dengan garis batas/border) adalah...",
+                options: [
+                    "margin",
+                    "padding",
+                    "border-spacing",
+                    "outline",
+                    "z-index"
+                ],
+                answer: 1,
+                explanation: "Padding adalah ruang bantalan di dalam elemen antara konten dan border, sedangkan margin adalah ruang jarak di luar border."
+            },
+            {
+                id: 33,
+                category: "Algoritma & Pemrograman Web",
+                question: "Perhatikan kode pembuatan tautan HTML berikut:\n&lt;a href=\"https://kemenag.go.id\" target=\"_blank\"&gt;Portal Kemenag&lt;/a&gt;\nFungsi dari atribut target=\"_blank\" pada tag tersebut adalah...",
+                options: [
+                    "Menghapus riwayat halaman sebelumnya",
+                    "Membuka halaman tujuan pada tab atau jendela browser yang baru",
+                    "Mengunduh halaman web secara otomatis",
+                    "Menampilkan halaman dalam mode layar penuh",
+                    "Menonaktifkan tautan agar tidak bisa diklik"
+                ],
+                answer: 1,
+                explanation: "Atribut target=\"_blank\" memerintahkan browser untuk membuka tautan URL di tab baru tanpa menutup halaman web yang sedang dibuka."
+            },
+            {
+                id: 34,
+                category: "Algoritma & Pemrograman Web",
+                question: "Dalam struktur tabel HTML, tag yang digunakan untuk mendefinisikan sel judul kolom (header cell) yang secara default dicetak tebal dan rata tengah adalah...",
+                options: [
+                    "&lt;tr&gt;",
+                    "&lt;td&gt;",
+                    "&lt;th&gt;",
+                    "&lt;thead&gt;",
+                    "&lt;caption&gt;"
+                ],
+                answer: 2,
+                explanation: "<th> (Table Header) digunakan untuk sel judul kolom/baris tabel, sedangkan <td> (Table Data) untuk sel isi data biasa."
+            },
+            {
+                id: 35,
+                category: "Algoritma & Pemrograman Web",
+                question: "Perhatikan kode JavaScript berikut:\nlet skor = 80;\nif (skor >= 75) {\n  console.log(\"Lulus\");\n} else {\n  console.log(\"Mengulang\");\n}\nApa fungsi kata kunci let pada baris pertama kode JavaScript modern (ES6) tersebut?",
+                options: [
+                    "Menampilkan teks ke layar browser",
+                    "Mendeklarasikan variabel yang nilainya dapat diubah dalam cakupan blok (block-scoped)",
+                    "Membuat konstanta tetap yang tidak pernah bisa diubah",
+                    "Menghentikan perulangan secara paksa",
+                    "Menghubungkan file HTML dengan CSS"
+                ],
+                answer: 1,
+                explanation: "Kata kunci let digunakan untuk mendeklarasikan variabel dengan cakupan blok (block scope) yang nilainya dapat diperbarui, berbeda dengan const yang bersifat tetap."
+            },
+            {
+                id: 36,
+                category: "Algoritma & Pemrograman Web",
+                question: "Perhatikan kode JavaScript berikut:\nlet total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total = total + i;\n}\nNilai akhir yang tersimpan pada variabel total setelah perulangan selesai dijalankan adalah...",
+                options: [
+                    "4",
+                    "6",
+                    "10",
+                    "15",
+                    "24"
+                ],
+                answer: 2,
+                explanation: "Perulangan menjumlahkan nilai i dari 1 hingga 4: 0 + 1 + 2 + 3 + 4 = 10."
+            },
+            {
+                id: 37,
+                category: "Algoritma & Pemrograman Web",
+                question: "Perintah DOM (Document Object Model) pada JavaScript yang digunakan untuk mengambil elemen HTML berdasarkan atribut id=\"hasil-hitung\" dan mengubah teks di dalamnya adalah...",
+                options: [
+                    "document.querySelectorAll(\"hasil-hitung\").value",
+                    "document.getElementById(\"hasil-hitung\").textContent = \"100\";",
+                    "window.open(\"hasil-hitung\")",
+                    "console.log(\"hasil-hitung\")",
+                    "document.createElement(\"hasil-hitung\")"
+                ],
+                answer: 1,
+                explanation: "document.getElementById(\"hasil-hitung\") mengakses elemen spesifik dengan ID tersebut, dan properti .textContent atau .innerHTML mengubah teks isinya."
+            },
+            {
+                id: 38,
+                category: "Algoritma & Pemrograman Web",
+                question: "Atribut event pada elemen tombol HTML (&lt;button&gt;) yang memicu eksekusi fungsi JavaScript tepat ketika pengguna mengeklik tombol tersebut adalah...",
+                options: [
+                    "onload",
+                    "onmouseover",
+                    "onclick",
+                    "onkeydown",
+                    "onsubmit"
+                ],
+                answer: 2,
+                explanation: "Event onclick dijalankan saat pengguna melakukan klik mouse atau ketukan layar pada elemen tersebut."
+            },
+            {
+                id: 39,
+                category: "Algoritma & Pemrograman Web",
+                question: "Dalam pengembangan web responsif (Responsive Web Design) agar tampilan halaman web menyesuaikan ukuran layar smartphone maupun laptop secara proporsional, tag meta wajib yang diletakkan di dalam &lt;head&gt; HTML adalah...",
+                options: [
+                    "&lt;meta name=\"author\" content=\"Siswa\"&gt;",
+                    "&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;",
+                    "&lt;meta http-equiv=\"refresh\" content=\"30\"&gt;",
+                    "&lt;meta name=\"keywords\" content=\"HTML, CSS\"&gt;",
+                    "&lt;meta charset=\"ISO-8859-1\"&gt;"
+                ],
+                answer: 1,
+                explanation: "Meta viewport mengatur lebar area pandang halaman web agar mengikuti lebar layar perangkat (width=device-width) dengan skala awal 1.0."
+            },
+            {
+                id: 40,
+                category: "Algoritma & Pemrograman Web",
+                question: "Perhatikan potongan kode fungsi JavaScript berikut:\nfunction hitungLuas(panjang, lebar) {\n  return panjang * lebar;\n}\nlet hasil = hitungLuas(8, 5);\nNilai variabel hasil yang dikembalikan oleh fungsi tersebut adalah...",
+                options: [
+                    "13",
+                    "3",
+                    "40",
+                    "85",
+                    "undefined"
+                ],
+                answer: 2,
+                explanation: "Fungsi hitungLuas menerima parameter panjang = 8 dan lebar = 5, kemudian mengembalikan hasil perkalian 8 * 5 = 40."
+            },
+
+            // --- ELEMEN 4: DAMPAK SOSIAL INFORMATIKA (DSI), KEAMANAN DIGITAL & KECERDASAN ARTIFISIAL (AI) - Soal 41 s.d. 50 ---
+            {
+                id: 41,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Dalam literasi digital Kurikulum Merdeka, pemanfaatan Kecerdasan Artifisial Generatif (Generative AI) dalam penyusunan tugas sekolah harus mematuhi etika akademik. Sikap yang paling bijak dan berintegritas bagi seorang pelajar adalah...",
+                options: [
+                    "Menyalin seluruh jawaban AI tanpa membaca ulang dan mengakuinya sebagai karya orisinal",
+                    "Menggunakan AI sebagai asisten diskusi/brainstorming, memverifikasi kebenaran faktanya, dan mencantumkan atribusi bila diperlukan",
+                    "Menggunakan AI untuk membuat berita palsu (hoaks) demi tugas media sosial",
+                    "Mengunggah soal ujian rahasia ke platform AI publik saat ujian berlangsung",
+                    "Menolak sepenuhnya perkembangan teknologi komputasi modern"
+                ],
+                answer: 1,
+                explanation: "Etika penggunaan AI dalam pendidikan menekankan kejujuran akademik, verifikasi fakta (karena AI dapat mengalami halusinasi), dan pemanfaatan AI sebagai alat bantu berpikir, bukan pengganti proses belajar."
+            },
+            {
+                id: 42,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Fenomena ketika model Kecerdasan Artifisial (Large Language Model) menghasilkan informasi yang terdengar meyakinkan dan runtut, namun sebenarnya keliru atau tidak memiliki dasar fakta yang valid disebut...",
+                options: [
+                    "Enkripsi Data",
+                    "Halusinasi AI (AI Hallucination)",
+                    "Overclocking",
+                    "Phishing",
+                    "Cloud Computing"
+                ],
+                answer: 1,
+                explanation: "AI Hallucination adalah kondisi ketika sistem AI generatif memproduksi jawaban yang salah atau mengarang referensi namun disampaikan dengan gaya bahasa yang meyakinkan."
+            },
+            {
+                id: 43,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Seorang pengguna menerima pesan WhatsApp berisi tautan berkedok undangan pernikahan atau paket kurir berekstensi .apk yang bertujuan mencuri kredensial perbankan dan kode OTP korban. Serangan rekayasa sosial ini dikenal sebagai...",
+                options: [
+                    "DDoS Attack",
+                    "Phishing / Smishing",
+                    "Brute Force",
+                    "SQL Injection",
+                    "Defacement"
+                ],
+                answer: 1,
+                explanation: "Phishing (dan Smishing via pesan singkat) adalah teknik penipuan rekayasa sosial untuk memancing korban mengklik tautan atau memasang aplikasi berbahaya guna mencuri data sensitif."
+            },
+            {
+                id: 44,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Langkah keamanan berlapis yang mewajibkan pengguna memasukkan dua bukti identitas berbeda saat masuk ke akun digital (misalnya kata sandi ditambah kode OTP dari aplikasi autentikator) disebut...",
+                options: [
+                    "Single Sign-On (SSO)",
+                    "Two-Factor Authentication (2FA)",
+                    "Virtual Private Network (VPN)",
+                    "Incognito Mode",
+                    "Data Backup"
+                ],
+                answer: 1,
+                explanation: "Two-Factor Authentication (2FA) menambah lapisan perlindungan kedua setelah kata sandi sehingga akun tetap aman meskipun kata sandi diketahui pihak lain."
+            },
+            {
+                id: 45,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Dalam hukum siber di Indonesia, regulasi utama yang mengatur perlindungan data pribadi warga negara serta kewajiban pengendali data dalam menjaga kerahasiaan data pengguna adalah...",
+                options: [
+                    "UU No. 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP)",
+                    "UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional",
+                    "UU No. 13 Tahun 2003 tentang Ketenagakerjaan",
+                    "UU No. 36 Tahun 2009 tentang Kesehatan",
+                    "UU No. 28 Tahun 2014 tentang Hak Cipta"
+                ],
+                answer: 0,
+                explanation: "UU Nomor 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP) merupakan payung hukum perlindungan data pribadi spesifik dan umum di Indonesia."
+            },
+            {
+                id: 46,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Lisensi perangkat lunak dan karya digital yang mengizinkan siapa saja untuk menggunakan, mempelajari, memodifikasi, dan mendistribusikan ulang kode sumbernya secara terbuka disebut...",
+                options: [
+                    "Proprietary Software (Perangkat Lunak Berpemilik)",
+                    "Open Source Software (Perangkat Lunak Sumber Terbuka)",
+                    "Trialware / Shareware",
+                    "Adware",
+                    "Ransomware"
+                ],
+                answer: 1,
+                explanation: "Open Source Software memberikan kebebasan akses terhadap source code untuk dipelajari, dimodifikasi, dan dikembangkan bersama secara kolaboratif."
+            },
+            {
+                id: 47,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Dalam konsep Internet of Things (IoT) yang diterapkan pada sistem pertanian cerdas (Smart Farming) di lingkungan madrasah, komponen perangkat keras yang bertugas mendeteksi tingkat kelembapan tanah dan suhu udara secara langsung adalah...",
+                options: [
+                    "Aktuator",
+                    "Sensor",
+                    "Router",
+                    "Proyektor",
+                    "Printer"
+                ],
+                answer: 1,
+                explanation: "Sensor berfungsi membaca parameter fisik lingkungan (suhu, kelembapan, cahaya) dan mengubahnya menjadi sinyal data digital untuk diproses mikrokontroler."
+            },
+            {
+                id: 48,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Kesenjangan akses, keterampilan, dan pemanfaatan teknologi informasi dan komunikasi antara wilayah perkotaan dan pedesaan atau antar-kelompok masyarakat dikenal dengan istilah...",
+                options: [
+                    "Digital Footprint (Jejak Digital)",
+                    "Digital Divide (Kesenjangan Digital)",
+                    "Digital Detox",
+                    "Digital Native",
+                    "Digital Twin"
+                ],
+                answer: 1,
+                explanation: "Digital Divide (kesenjangan digital) merujuk pada ketimpangan akses terhadap infrastruktur internet, perangkat digital, serta literasi teknologi antar-kelompok masyarakat."
+            },
+            {
+                id: 49,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Semua rekaman aktivitas yang ditinggalkan seseorang saat berinteraksi di internet—baik secara sadar seperti unggahan media sosial maupun tidak sadar seperti riwayat pencarian dan alamat IP—disebut...",
+                options: [
+                    "Cyberbullying",
+                    "Digital Footprint (Jejak Digital)",
+                    "Cloud Storage",
+                    "Bandwidth",
+                    "Cache Memory"
+                ],
+                answer: 1,
+                explanation: "Digital Footprint (Jejak Digital) terdiri dari jejak digital aktif (unggahan/komentar sadar) dan pasif (cookies, log IP, riwayat penelusuran) yang sulit dihapus sepenuhnya."
+            },
+            {
+                id: 50,
+                category: "Dampak Sosial Informatika & AI",
+                question: "Prinsip utama dalam warga digital yang bertanggung jawab (Digital Citizenship) ketika menemukan informasi viral di grup percakapan yang memicu emosi dan perpecahan adalah...",
+                options: [
+                    "Segera meneruskan pesan agar menjadi orang pertama yang memberi kabar",
+                    "Melakukan verifikasi fakta (Saring sebelum Sharing) melalui sumber resmi dan kredibel terlebih dahulu",
+                    "Menambahkan opini pribadi yang provokatif sebelum menyebarkannya",
+                    "Mengunggah ulang ke seluruh platform media sosial tanpa membaca isinya",
+                    "Menyimpan dan mencetak pesan tersebut untuk ditempel di papan pengumuman"
+                ],
+                answer: 1,
+                explanation: "Prinsip Saring sebelum Sharing (tabayyun digital) menuntut pengguna memverifikasi kebenaran sumber, tanggal, dan konteks berita guna mencegah penyebaran disinformasi/hoaks."
+            }
+        ];
+
+        // State Aplikasi Ujian
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let flaggedQuestions = new Array(questions.length).fill(false);
+        let timerInterval = null;
+        let timeRemaining = 60 * 60; // 60 menit dalam detik untuk 50 soal
+        let startTimeStamp = null;
+        let studentData = { name: "", className: "" };
+
+        // Memulai Ujian
+        function startExam() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value;
+            const errorMsg = document.getElementById('form-error');
+
+            if (!nameInput) {
+                errorMsg.classList.remove('hidden');
+                document.getElementById('student-name').focus();
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            studentData.name = nameInput;
+            studentData.className = classInput;
+
+            // Tampilkan layar ujian
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.remove('hidden');
+            document.getElementById('header-timer-box').classList.add('flex');
+            document.getElementById('display-student-name').textContent = `${studentData.name} (${studentData.className})`;
+
+            startTimeStamp = Date.now();
+            renderQuestionGrid();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        // Menjalankan Timer Mundur
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timeout-modal').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const timerEl = document.getElementById('timer-display');
+            timerEl.textContent = formatted;
+
+            // Peringatan warna merah jika waktu kurang dari 5 menit
+            if (timeRemaining < 300) {
+                timerEl.classList.remove('text-amber-300');
+                timerEl.classList.add('text-rose-400');
+            }
+        }
+
+        // Memuat Soal ke Layar
+        function loadQuestion(index) {
+            currentQuestionIndex = index;
+            const q = questions[index];
+
+            document.getElementById('current-q-num').textContent = index + 1;
+            document.getElementById('question-category').textContent = q.category;
+            
+            // Format teks soal (mendukung baris baru untuk potongan kode)
+            const qTextEl = document.getElementById('question-text');
+            if (q.question.includes('\n')) {
+                const parts = q.question.split('\n');
+                qTextEl.innerHTML = `<p class="mb-3">${parts[0]}</p><pre class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto border border-slate-700">${escapeHtml(parts.slice(1).join('\n'))}</pre>`;
+            } else {
+                qTextEl.innerHTML = q.question;
+            }
+
+            // Render Pilihan Jawaban A-E
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+            q.options.forEach((optText, optIndex) => {
+                const isSelected = userAnswers[index] === optIndex;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(optIndex);
+
+                btn.className = `option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 ${
+                    isSelected 
+                    ? 'border-emerald-600 bg-emerald-50/80 shadow-xs' 
+                    : 'border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 transition ${
+                        isSelected 
+                        ? 'bg-emerald-600 text-white' 
+                        : 'bg-slate-100 text-slate-600'
+                    }">
+                        ${optionLetters[optIndex]}
+                    </span>
+                    <span class="text-sm sm:text-base pt-1 ${isSelected ? 'font-semibold text-emerald-950' : 'text-slate-700'}">
+                        ${optText}
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Update status tombol navigasi
+            document.getElementById('btn-prev').disabled = index === 0;
+            const btnNext = document.getElementById('btn-next');
+            if (index === questions.length - 1) {
+                btnNext.innerHTML = `<span>Selesai</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+                btnNext.onclick = openSubmitModal;
+                btnNext.classList.replace('bg-emerald-600', 'bg-rose-600');
+                btnNext.classList.replace('hover:bg-emerald-700', 'hover:bg-rose-700');
+            } else {
+                btnNext.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`;
+                btnNext.onclick = nextQuestion;
+                btnNext.classList.replace('bg-rose-600', 'bg-emerald-600');
+                btnNext.classList.replace('hover:bg-rose-700', 'hover:bg-emerald-700');
+            }
+
+            // Update tampilan tombol Ragu-ragu
+            const flagBtn = document.getElementById('btn-flag');
+            const flagText = document.getElementById('flag-text');
+            if (flaggedQuestions[index]) {
+                flagBtn.classList.add('bg-amber-400', 'text-amber-950', 'border-amber-500');
+                flagBtn.classList.remove('bg-amber-50', 'text-amber-800');
+                flagText.textContent = 'Ditandai Ragu';
+            } else {
+                flagBtn.classList.remove('bg-amber-400', 'text-amber-950', 'border-amber-500');
+                flagBtn.classList.add('bg-amber-50', 'text-amber-800');
+                flagText.textContent = 'Ragu-ragu';
+            }
+
+            updateQuestionGrid();
+        }
+
+        // Memilih Opsi Jawaban
+        function selectOption(optIndex) {
+            userAnswers[currentQuestionIndex] = optIndex;
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // Toggle Ragu-ragu
+        function toggleFlag() {
+            flaggedQuestions[currentQuestionIndex] = !flaggedQuestions[currentQuestionIndex];
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                loadQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                loadQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        // Render & Update Grid Navigasi Nomor
+        function renderQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `grid-btn-${i}`;
+                btn.textContent = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                grid.appendChild(btn);
+            }
+            updateQuestionGrid();
+        }
+
+        function updateQuestionGrid() {
+            let answeredCount = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                const isAnswered = userAnswers[i] !== null;
+                const isFlagged = flaggedQuestions[i];
+                const isCurrent = i === currentQuestionIndex;
+
+                if (isAnswered) answeredCount++;
+
+                let baseClass = "h-10 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center ";
+                
+                if (isFlagged) {
+                    baseClass += "bg-amber-400 text-amber-950 hover:bg-amber-500 ";
+                } else if (isAnswered) {
+                    baseClass += "bg-emerald-600 text-white hover:bg-emerald-700 ";
+                } else {
+                    baseClass += "bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 ";
+                }
+
+                if (isCurrent) {
+                    baseClass += "ring-2 ring-offset-2 ring-slate-800 scale-105 ";
+                }
+
+                btn.className = baseClass;
+            }
+            document.getElementById('answered-count').textContent = answeredCount;
+        }
+
+        // Modal Konfirmasi Selesai
+        function openSubmitModal() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const unanswered = questions.length - answered;
+            const flagged = flaggedQuestions.filter(f => f).length;
+
+            let summary = `Anda telah menjawab <strong>${answered} dari ${questions.length}</strong> soal.`;
+            if (unanswered > 0) {
+                summary += `<br><span class="text-rose-600 font-semibold">Masih ada ${unanswered} soal yang belum dijawab.</span>`;
+            }
+            if (flagged > 0) {
+                summary += `<br><span class="text-amber-600 font-semibold">Terdapat ${flagged} soal yang ditandai ragu-ragu.</span>`;
+            }
+            summary += `<br><br>Apakah Anda yakin ingin mengakhiri ujian sekarang?`;
+
+            document.getElementById('modal-summary-text').innerHTML = summary;
+            document.getElementById('submit-modal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submit-modal').classList.add('hidden');
+        }
+
+        function closeTimeoutModalAndShowResult() {
+            document.getElementById('timeout-modal').classList.add('hidden');
+            finishExam();
+        }
+
+        // Proses Akhir & Perhitungan Skor
+        function finishExam() {
+            closeSubmitModal();
+            clearInterval(timerInterval);
+
+            // Hitung durasi pengerjaan
+            const elapsedSeconds = Math.floor((Date.now() - startTimeStamp) / 1000);
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+            const durationText = `${mins} Menit ${secs} Detik`;
+
+            // Hitung Benar, Salah, Kosong
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === null) {
+                    unansweredCount++;
+                } else if (userAnswers[idx] === q.answer) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            // Hitung Skor Skala 100 (dibulatkan 1 desimal jika perlu, atau bulat)
+            const rawScore = (correctCount / questions.length) * 100;
+            const finalScore = Number.isInteger(rawScore) ? rawScore : rawScore.toFixed(1);
+
+            // Tentukan Predikat
+            let predicate = "";
+            let badgeColor = "";
+            if (rawScore >= 90) {
+                predicate = "Predikat: Mumtaz / Sangat Baik (A)";
+                badgeColor = "bg-amber-400 text-emerald-950";
+            } else if (rawScore >= 75) {
+                predicate = "Predikat: Jayyid Jiddan / Baik & Lulus (B)";
+                badgeColor = "bg-emerald-300 text-emerald-950";
+            } else if (rawScore >= 60) {
+                predicate = "Predikat: Jayyid / Cukup (C - Perlu Pengayaan)";
+                badgeColor = "bg-sky-200 text-sky-950";
+            } else {
+                predicate = "Predikat: Maqbul / Belum Tuntas (Remedial)";
+                badgeColor = "bg-rose-200 text-rose-950";
+            }
+
+            // Update UI Halaman Hasil
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('header-timer-box').classList.add('hidden');
+            document.getElementById('header-timer-box').classList.remove('flex');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('res-student-name').textContent = studentData.name;
+            document.getElementById('res-student-class').textContent = `${studentData.className} • Durasi Pengerjaan: ${durationText}`;
+            document.getElementById('res-score').textContent = finalScore;
+            document.getElementById('res-correct').textContent = correctCount;
+            document.getElementById('res-wrong').textContent = wrongCount;
+            document.getElementById('res-unanswered').textContent = unansweredCount;
+
+            const predEl = document.getElementById('res-predicate');
+            predEl.textContent = predicate;
+            predEl.className = `inline-block px-3.5 py-1 rounded-lg font-bold text-xs sm:text-sm ${badgeColor}`;
+
+            // Render Preview Pembahasan
+            renderReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Kartu Pembahasan Soal
+        function renderReview(filterType) {
+            const container = document.getElementById('review-container');
+            container.innerHTML = '';
+            const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+            // Update style tombol filter
+            ['all', 'correct', 'wrong'].forEach(type => {
+                const btn = document.getElementById(`filter-${type}`);
+                if (type === filterType) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.answer;
+
+                if (filterType === 'correct' && !isCorrect) return;
+                if (filterType === 'wrong' && isCorrect) return;
+
+                const card = document.createElement('div');
+                card.className = `p-5 sm:p-6 rounded-2xl border-2 ${
+                    isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'
+                }`;
+
+                // Format soal jika ada baris kode
+                let formattedQuestion = q.question;
+                if (q.question.includes('\n')) {
+                    const parts = q.question.split('\n');
+                    formattedQuestion = `<p class="mb-2">${parts[0]}</p><pre class="bg-slate-900 text-emerald-300 p-3 rounded-xl text-xs font-mono overflow-x-auto">${escapeHtml(parts.slice(1).join('\n'))}</pre>`;
+                }
+
+                // Render daftar pilihan dengan indikator benar/salah
+                let optionsHtml = '<div class="space-y-2 my-4">';
+                q.options.forEach((opt, optIdx) => {
+                    const isThisCorrect = optIdx === q.answer;
+                    const isThisUserChoice = optIdx === userAns;
+
+                    let optClass = "p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ";
+                    let badge = "";
+
+                    if (isThisCorrect) {
+                        optClass += "bg-emerald-100/80 border-emerald-500 text-emerald-950 font-semibold";
+                        badge = `<span class="ml-auto shrink-0 px-2 py-0.5 bg-emerald-600 text-white text-[10px] uppercase font-bold rounded">Kunci Jawaban</span>`;
+                    } else if (isThisUserChoice && !isThisCorrect) {
+                        optClass += "bg-rose-100/80 border-rose-400 text-rose-950 font-medium";
+                        badge = `<span class="ml-auto shrink-0 px-2 py-0.5 bg-rose-600 text-white text-[10px] uppercase font-bold rounded">Jawaban Anda</span>`;
+                    } else {
+                        optClass += "bg-white border-slate-200 text-slate-600";
+                    }
+
+                    optionsHtml += `
+                        <div class="${optClass}">
+                            <span class="font-bold shrink-0">${optionLetters[optIdx]}.</span>
+                            <span>${opt}</span>
+                            ${badge}
+                        </div>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                // Status badge soal
+                const statusBadge = isCorrect
+                    ? `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-bold rounded-lg text-xs flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Benar</span>`
+                    : `<span class="px-2.5 py-1 bg-rose-100 text-rose-800 font-bold rounded-lg text-xs flex items-center gap-1"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg> ${userAns === null ? 'Tidak Dijawab' : 'Kurang Tepat'}</span>`;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-slate-800 text-sm sm:text-base">Soal No. ${idx + 1}</span>
+                            <span class="px-2.5 py-0.5 bg-slate-200/80 text-slate-700 rounded-md text-xs font-medium">${q.category}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                        ${formattedQuestion}
+                    </div>
+                    ${optionsHtml}
+                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs sm:text-sm text-sky-950">
+                        <p class="font-bold text-sky-800 mb-1 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Pembahasan:
+                        </p>
+                        <p class="leading-relaxed text-sky-900">${q.explanation}</p>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            if (container.innerHTML === '') {
+                container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">Tidak ada soal pada kategori filter ini.</div>`;
+            }
+        }
+
+        function filterReview(type) {
+            renderReview(type);
+        }
+
+        // Mengulang Ujian dari Awal
+        function resetExam() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            flaggedQuestions = new Array(questions.length).fill(false);
+            timeRemaining = 60 * 60;
+
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Helper untuk menampilkan tag HTML mentah di blok kode
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
